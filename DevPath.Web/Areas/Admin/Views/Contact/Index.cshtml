@@ -1,0 +1,48 @@
+﻿@model IEnumerable<DevPath.Models.ContactMessage>
+
+@{
+    ViewData["Title"] = "Inbox";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-white">User Inquiries</h2>
+        <span class="badge bg-info p-2">Total: @Model.Count()</span>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-dark text-center py-5 border-secondary">
+            <h4 class="text-muted">Your inbox is empty.</h4>
+            <p class="mb-0">When users contact you from the public site, they will appear here.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var msg in Model)
+            {
+                <div class="col-12 mb-3">
+                    <div class="card bg-secondary border-0 shadow-sm text-white">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="text-info mb-1">@msg.Name</h5>
+                                    <p class="small text-light mb-2">
+                                        <strong>Email:</strong> @msg.Email |
+                                        <strong>Received:</strong> @msg.SubmittedAt.ToString("MMM dd, yyyy HH:mm")
+                                    </p>
+                                </div>
+                                <form asp-action="Delete" asp-route-id="@msg.Id" method="post" onsubmit="return confirm('Archive this message?');">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                            <hr class="border-secondary" />
+                            <p class="card-text">@msg.Message</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

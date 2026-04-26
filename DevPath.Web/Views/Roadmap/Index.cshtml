@@ -1,0 +1,56 @@
+﻿@model IEnumerable<DevPath.Models.Roadmap>
+
+@{
+    ViewData["Title"] = "Explore All Roadmaps";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-info">Developer Career Paths</h1>
+        <p class="lead text-muted">Pick a role and follow the step-by-step guide to mastery.</p>
+    </div>
+
+    <div class="row g-4">
+        @if (!Model.Any())
+        {
+            <div class="col-12 text-center">
+                <p class="alert alert-dark border-secondary">We are currently drafting new paths. Check back soon!</p>
+            </div>
+        }
+        else
+        {
+            @foreach (var roadmap in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 bg-secondary border-0 shadow-sm roadmap-card">
+                        <div style="height: 200px; overflow: hidden;">
+                            <img src="@(string.IsNullOrEmpty(roadmap.ImageUrl) ? "/images/default-path.jpg" : roadmap.ImageUrl)"
+                                 class="card-img-top w-100 h-100" style="object-fit: cover;" alt="@roadmap.Title">
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <h4 class="card-title text-info">@roadmap.Title</h4>
+                            <p class="card-text text-light flex-grow-1">
+                                @(roadmap.ShortDescription?.Length > 100
+                                                        ? roadmap.ShortDescription.Substring(0, 100) + "..."
+                                                        : roadmap.ShortDescription)
+                    </p>
+                    <a asp-action="Details" asp-route-id="@roadmap.Id" class="btn btn-info mt-3">Start Learning →</a>
+                </div>
+            </div>
+        </div>
+                }
+        }
+    </div>
+</div>
+
+<style>
+    .roadmap-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .roadmap-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4) !important;
+        }
+</style>

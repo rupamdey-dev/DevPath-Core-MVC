@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid">
+    <h1>Welcome to the Dashboard</h1>
+    <p>From here, you can manage your developer career paths and read user inquiries.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white p-3">
+                <h4>Total Roadmaps</h4>
+                <h2>@ViewBag.RoadmapCount</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white p-3">
+                <h4>New Messages</h4>
+                <h2>@ViewBag.MessageCount</h2>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿
+@model DevPath.Web.Areas.Admin.Models.RoadmapViewModel
+
+@{
+    ViewData["Title"] = "Create New Roadmap";
+}
+
+<div class="container" style="max-width: 800px;">
+    <h2>Create a New Career Path</h2>
+    <hr />
+
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="mt-4">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Roadmap Title</label>
+            <input asp-for="Title" class="form-control" placeholder="e.g. Full Stack Developer" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ShortDescription" class="form-label">Short Description</label>
+            <textarea asp-for="ShortDescription" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LongDescription" class="form-label">Detailed Content</label>
+            <textarea asp-for="LongDescription" class="form-control" rows="5"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload Roadmap Image</label>
+            <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-success px-5">Save Roadmap</button>
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Back to List</a>
+        </div>
+    </form>
+</div>

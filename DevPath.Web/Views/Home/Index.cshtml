@@ -1,0 +1,31 @@
+﻿@model IEnumerable<DevPath.Models.Roadmap>
+
+@{
+    ViewData["Title"] = "Start Your Journey";
+}
+
+<div class="py-5 text-center bg-gradient-dark rounded-3 mb-5">
+    <h1 class="display-4 fw-bold text-info">Stop Guessing. Start Learning.</h1>
+    <p class="lead mb-4">Explore structured career paths for software developers designed by industry standards.</p>
+    <a asp-controller="Roadmap" asp-action="Index" class="btn btn-primary btn-lg px-5">Explore All Roadmaps</a>
+</div>
+
+<div class="container">
+    <h2 class="text-center mb-4">Featured Career Paths</h2>
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100 bg-secondary border-0 shadow">
+                    <div class="card-body">
+                        <h5 class="card-title text-info">@item.Title</h5>
+                        <p class="card-text" style="color:white;">@item.ShortDescription</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pb-3">
+                        <a asp-controller="Roadmap" asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info w-100">View Path</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

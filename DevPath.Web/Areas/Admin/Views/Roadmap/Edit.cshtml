@@ -1,0 +1,48 @@
+﻿@model DevPath.Web.Areas.Admin.Models.RoadmapViewModel
+@{
+    ViewData["Title"] = "Edit Roadmap";
+}
+
+<div class="container" style="max-width: 800px;">
+    <h2>Edit Career Path: @Model.Title</h2>
+    <hr />
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Roadmap Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ShortDescription" class="form-label">Short Description</label>
+            <textarea asp-for="ShortDescription" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="LongDescription" class="form-label">Detailed Content</label>
+            <textarea asp-for="LongDescription" class="form-control" rows="5"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload Roadmap Image</label>
+           @*  <input type="file" name="ImageFile" class="form-control" accept="image/*" /> *@
+            <input type="hidden" asp-for="ExistingImageUrl" />
+
+            @if (!string.IsNullOrEmpty(Model.ExistingImageUrl))
+            {
+                <div class="mb-3">
+                    <label>Current Image:</label><br />
+                    <img src="@Model.ExistingImageUrl" width="150" class="img-thumbnail" />
+                </div>
+            }
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-info px-5">Update Roadmap</button>
+            <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
